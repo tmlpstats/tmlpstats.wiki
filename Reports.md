@@ -5,7 +5,7 @@ Application Status - detailed|[LocalTeamExpansion](#LocalTeamExpansion)|[#34](ht
 GITW list by name|[LocalGITWByName](#LocalGITWByName)|[#35](https://github.com/pdarg/tmlpstats/issues/35)
 TDO list by name|[LocalTDOByName](#LocalTDOByName)|[#36](https://github.com/pdarg/tmlpstats/issues/36)
 Accountability List with GITW and TDO provided|[LocalAccountability](#LocalAccountability)|[#37](https://github.com/pdarg/tmlpstats/issues/37)
-Summary % of promise week by week|[RegionPromisePercentage](#RegionPromisePercentage)|[#38](https://github.com/pdarg/tmlpstats/issues/38)
+Summary % of promise week by week|[RegionScoreboard](#RegionScoreboard)|[#38](https://github.com/pdarg/tmlpstats/issues/38)
 Summary Registration Effectiveness - % of closed courses|[RegionRegEffectiveness](#RegionRegEffectiveness)|TBD
 Summary % of TDO against the number of CAP registrations for the week.|[TBD(GlobalCAPReg)](#TBDGlobalCAPReg)|TBD
 Summary of T1/T2 totals|[RegionT1XSummary](#RegionT1XSummary)|TBD
@@ -16,7 +16,7 @@ TDO|[TBD(ProgManagerTDO)](#TBDProgManagerTDO)|TBD
 Stat of Applications|[TBD(ProgManagerAppStats)](#TBDProgManagerAppStats)|TBD
 GITW %|[TBD(ProgramManagerGITW)](#TBDProgramManagerGITW)|TBD
 Overall List of WDs by Applications/Team/Conversation to WD|[TBD(ProgramManagerWD)](#TBDProgramManagerWD)|TBD
-CAP & CPC Gross/Net numbers|[TBD(ProgramManagerCAPCPCGROSS)](#TBDProgramManagerCAPCPCGROSS)|TBD
+CAP & CPC Gross/Net numbers|[TBD(pgmMgrGrossNet)](#TBDpgmMgrGrossNet)|TBD
 Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)|TBD
 GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)
 Stats Game by Game for current week|[TBD(15)](#TBD15)|TBD
@@ -68,8 +68,8 @@ scope: local
 access: ['TBD']
 ```
 
-<a name="RegionPromisePercentage" id="RegionPromisePercentage"></a>
-### RegionPromisePercentage
+<a name="RegionScoreboard" id="RegionScoreboard"></a>
+### RegionScoreboard
 Find this report: `North America Sheet -> Scoreboard`
 
 This scoreboard shows the current quarter for the region for the six major games; broken up by week and each column pair shows promise/actual for a week within the quarter.
@@ -179,8 +179,8 @@ scope: unknown
 access: ['program_manager', 'TBD']
 ```
 
-<a name="TBDProgramManagerCAPCPCGROSS" id="TBDProgramManagerCAPCPCGROSS"></a>
-### TBDProgramManagerCAPCPCGROSS
+<a name="TBDpgmMgrGrossNet" id="TBDpgmMgrGrossNet"></a>
+### TBDpgmMgrGrossNet
 
 ```yaml
 name: CAP & CPC Gross/Net numbers
@@ -214,3 +214,4 @@ name: Stats Game by Game for current week
 scope: local
 access: ['classroom_leader']
 ```
+
