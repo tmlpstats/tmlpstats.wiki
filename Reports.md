@@ -21,8 +21,10 @@ Same as above except:||
 replace GITW % with GITW actual names of team | TODO | TODO
 Stats Game by Game for current week | TODO | TODO
 **T2TL/T1TL/Statistician** ||
-Stats Game by Game for quarter  | TODO | TODO
+Stats Game by Game for quarter  | [RegionalQuarter|Reports/RegionalQuarter] | TODO
 Application Status - detailed | TODO | TODO
 GITW list by name | TODO | TODO
 TDO list by name  | TODO | TODO
 Accountability List with GITW and TDO provided | TODO | TODO
+
+### RegionalQuarter
