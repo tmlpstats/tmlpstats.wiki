@@ -1,30 +1,219 @@
 Report | Internal Name | Ticket
 --- | --- | ---
-**Global Leaders** | |
-Summary % of promise week by week | TODO | TODO
-Summary Registration Effectiveness - % of closed courses | TODO | TODO
-Summary % of TDO against the number of CAP registrations for the week. | TODO | TODO
-Summary of T1/T2 totals | TODO | TODO
-Summary of application status | TODO | TODO
-Summary of WDs by Applications/Team/Conversations to WD | TODO | TODO
-Summary of Original to repromise at Classroom 2.  | TODO | TODO
-**PMs** | |
-Registration Effectiveness of closed courses  | TODO | TODO
-TDO  | TODO | TODO
-Stat of Applications | TODO | TODO
-GITW % | TODO | TODO
-Overall List of WDs by Applications/Team/Conversation to WD  | TODO | TODO
-CAP & CPC Gross/Net numbers  | TODO | TODO
-Registrations Per Participant | TODO | TODO
-**Classroom Leaders** | |
-Same as above except:||
-replace GITW % with GITW actual names of team | TODO | TODO
-Stats Game by Game for current week | TODO | TODO
-**T2TL/T1TL/Statistician** ||
-Stats Game by Game for quarter  | LocalDashboard | https://github.com/pdarg/tmlpstats/issues/32
-Application Status - detailed | LocalT1X | TODO
-GITW list by name | TODO | TODO
-TDO list by name  | TODO | TODO
-Accountability List with GITW and TDO provided | TODO | TODO
+Stats Game by Game for quarter|[LocalScoreboard](#LocalScoreboard)|[#32](https://github.com/pdarg/tmlpstats/issues/32)
+Application Status - detailed|[LocalTeamExpansion](#LocalTeamExpansion)|[#34](https://github.com/pdarg/tmlpstats/issues/34)
+GITW list by name|[LocalGITWByName](#LocalGITWByName)|[#35](https://github.com/pdarg/tmlpstats/issues/35)
+TDO list by name|[LocalTDOByName](#LocalTDOByName)|[#36](https://github.com/pdarg/tmlpstats/issues/36)
+Accountability List with GITW and TDO provided|[LocalAccountability](#LocalAccountability)|[#37](https://github.com/pdarg/tmlpstats/issues/37)
+Summary % of promise week by week|[GlobalPromisePercentage](#GlobalPromisePercentage)|[#38](https://github.com/pdarg/tmlpstats/issues/38)
+Summary Registration Effectiveness - % of closed courses|[TBD(GlobalRegEffectiveness)](#TBDGlobalRegEffectiveness)|TBD
+Summary % of TDO against the number of CAP registrations for the week.|[TBD(GlobalCAPReg)](#TBDGlobalCAPReg)|TBD
+Summary of T1/T2 totals|[TBD(GlobalTeamTotals)](#TBDGlobalTeamTotals)|TBD
+Summary of application status|[TBD(GlobalApplicationStatus)](#TBDGlobalApplicationStatus)|TBD
+Summary of WDs by Applications/Team/Conversations to WD|[TBD(GlobalWithdrawSummary)](#TBDGlobalWithdrawSummary)|TBD
+Summary of Original to repromise at Classroom 2.|[TBD(GlobalCR2Repromise)](#TBDGlobalCR2Repromise)|TBD
+Registration Effectiveness of closed courses|[TBD(RegEffectiveness)](#TBDRegEffectiveness)|TBD
+TDO|[TBD(8)](#TBD8)|TBD
+Stat of Applications|[TBD(9)](#TBD9)|TBD
+GITW %|[TBD(10)](#TBD10)|TBD
+Overall List of WDs by Applications/Team/Conversation to WD|[TBD(11)](#TBD11)|TBD
+CAP & CPC Gross/Net numbers|[TBD(12)](#TBD12)|TBD
+Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)|TBD
+GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)
+Stats Game by Game for current week|[TBD(15)](#TBD15)|TBD
 
-### RegionalQuarter
+<a name="LocalScoreboard" id="LocalScoreboard"></a>
+### LocalScoreboard
+Local scoreboard is the "bread and butter" report that most team members will look at. It contains the status of the six major games, broken down by week for the whole quarter.
+
+```yaml
+name: Stats Game by Game for quarter
+scope: local
+access: ['all']
+```
+
+<a name="LocalTeamExpansion" id="LocalTeamExpansion"></a>
+### LocalTeamExpansion
+Application status is the breakdown of every current T1X and T2X applicants and where they are in their application process.
+
+```yaml
+name: Application Status - detailed
+scope: local
+access: ['all']
+```
+
+<a name="LocalGITWByName" id="LocalGITWByName"></a>
+### LocalGITWByName
+I don't know what this is. give me more info?
+
+```yaml
+name: GITW list by name
+scope: local
+access: ['local']
+```
+
+<a name="LocalTDOByName" id="LocalTDOByName"></a>
+### LocalTDOByName
+
+```yaml
+name: TDO list by name
+scope: local
+access: ['local']
+```
+
+<a name="LocalAccountability" id="LocalAccountability"></a>
+### LocalAccountability
+
+```yaml
+name: Accountability List with GITW and TDO provided
+scope: local
+access: ['TBD']
+```
+
+<a name="GlobalPromisePercentage" id="GlobalPromisePercentage"></a>
+### GlobalPromisePercentage
+
+```yaml
+name: Summary % of promise week by week
+scope: global
+access: ['global', 'global_leader']
+```
+
+<a name="TBDGlobalRegEffectiveness" id="TBDGlobalRegEffectiveness"></a>
+### TBDGlobalRegEffectiveness
+
+```yaml
+name: Summary Registration Effectiveness - % of closed courses
+scope: local
+access: ['global', 'global_leader']
+```
+
+<a name="TBDGlobalCAPReg" id="TBDGlobalCAPReg"></a>
+### TBDGlobalCAPReg
+
+```yaml
+name: Summary % of TDO against the number of CAP registrations for the week.
+scope: local
+access: ['TBD']
+```
+
+<a name="TBDGlobalTeamTotals" id="TBDGlobalTeamTotals"></a>
+### TBDGlobalTeamTotals
+
+```yaml
+name: Summary of T1/T2 totals
+scope: local
+access: ['TBD']
+```
+
+<a name="TBDGlobalApplicationStatus" id="TBDGlobalApplicationStatus"></a>
+### TBDGlobalApplicationStatus
+
+```yaml
+name: Summary of application status
+scope: local
+access: ['TBD']
+```
+
+<a name="TBDGlobalWithdrawSummary" id="TBDGlobalWithdrawSummary"></a>
+### TBDGlobalWithdrawSummary
+
+```yaml
+name: Summary of WDs by Applications/Team/Conversations to WD
+scope: local
+access: ['TBD']
+```
+
+<a name="TBDGlobalCR2Repromise" id="TBDGlobalCR2Repromise"></a>
+### TBDGlobalCR2Repromise
+
+```yaml
+name: Summary of Original to repromise at Classroom 2.
+scope: local
+access: ['TBD']
+```
+
+<a name="TBDRegEffectiveness" id="TBDRegEffectiveness"></a>
+### TBDRegEffectiveness
+
+```yaml
+name: Registration Effectiveness of closed courses
+scope: local
+access: ['TBD']
+```
+
+<a name="TBD8" id="TBD8"></a>
+### TBD8
+
+```yaml
+name: TDO
+scope: local
+access: ['TBD']
+```
+
+<a name="TBD9" id="TBD9"></a>
+### TBD9
+
+```yaml
+name: Stat of Applications
+scope: local
+access: ['TBD']
+```
+
+<a name="TBD10" id="TBD10"></a>
+### TBD10
+
+```yaml
+name: GITW %
+scope: local
+access: ['TBD']
+```
+
+<a name="TBD11" id="TBD11"></a>
+### TBD11
+
+```yaml
+name: Overall List of WDs by Applications/Team/Conversation to WD
+scope: local
+access: ['TBD']
+```
+
+<a name="TBD12" id="TBD12"></a>
+### TBD12
+
+```yaml
+name: CAP & CPC Gross/Net numbers
+scope: local
+access: ['TBD']
+```
+
+<a name="UnknownRegPerParticipant" id="UnknownRegPerParticipant"></a>
+### UnknownRegPerParticipant
+**NOTE** Unknown whether this is reg per participant global by center or local.
+
+```yaml
+name: Registrations Per Participant
+scope: unknown
+access: ['program_manager']
+```
+
+<a name="LocalGitwClassroom" id="LocalGitwClassroom"></a>
+### LocalGitwClassroom
+Unsure what this report is exactly. Is it the same as the other local GITW report?
+
+```yaml
+name: GITW report with actual names of team
+scope: local
+access: ['classroom_leader', 'regional', 'global']
+```
+
+<a name="TBD15" id="TBD15"></a>
+### TBD15
+(James) I'm not sure what this is exactly. Is it any different from the local version?
+
+```yaml
+name: Stats Game by Game for current week
+scope: local
+access: ['classroom_leader']
+```
+
