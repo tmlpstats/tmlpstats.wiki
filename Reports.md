@@ -21,7 +21,7 @@ Same as above except:||
 replace GITW % with GITW actual names of team | TODO | TODO
 Stats Game by Game for current week | TODO | TODO
 **T2TL/T1TL/Statistician** ||
-Stats Game by Game for quarter  | LocalDashboard | #32
+Stats Game by Game for quarter  | LocalDashboard | https://github.com/pdarg/tmlpstats/issues/32
 Application Status - detailed | LocalT1X | TODO
 GITW list by name | TODO | TODO
 TDO list by name  | TODO | TODO
