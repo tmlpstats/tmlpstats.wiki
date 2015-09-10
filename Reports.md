@@ -13,11 +13,11 @@ Summary of application status|[TBD(GlobalApplicationStatus)](#TBDGlobalApplicati
 Summary of WDs by Applications/Team/Conversations to WD|[TBD(GlobalWithdrawSummary)](#TBDGlobalWithdrawSummary)|TBD
 Summary of Original to repromise at Classroom 2.|[TBD(GlobalCR2Repromise)](#TBDGlobalCR2Repromise)|TBD
 Registration Effectiveness of closed courses|[TBD(RegEffectiveness)](#TBDRegEffectiveness)|TBD
-TDO|[TBD(8)](#TBD8)|TBD
-Stat of Applications|[TBD(9)](#TBD9)|TBD
-GITW %|[TBD(10)](#TBD10)|TBD
-Overall List of WDs by Applications/Team/Conversation to WD|[TBD(11)](#TBD11)|TBD
-CAP & CPC Gross/Net numbers|[TBD(12)](#TBD12)|TBD
+TDO|[TBD(ProgManagerTDO)](#TBDProgManagerTDO)|TBD
+Stat of Applications|[TBD(ProgManagerAppStats)](#TBDProgManagerAppStats)|TBD
+GITW %|[TBD(ProgramManagerGITW)](#TBDProgramManagerGITW)|TBD
+Overall List of WDs by Applications/Team/Conversation to WD|[TBD(ProgramManagerWD)](#TBDProgramManagerWD)|TBD
+CAP & CPC Gross/Net numbers|[TBD(ProgramManagerCAPCPCGROSS)](#TBDProgramManagerCAPCPCGROSS)|TBD
 Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)|TBD
 GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)
 Stats Game by Game for current week|[TBD(15)](#TBD15)|TBD
@@ -84,7 +84,7 @@ access: ['global', 'global_leader']
 
 ```yaml
 name: Summary Registration Effectiveness - % of closed courses
-scope: local
+scope: unknown
 access: ['global', 'global_leader']
 ```
 
@@ -93,8 +93,8 @@ access: ['global', 'global_leader']
 
 ```yaml
 name: Summary % of TDO against the number of CAP registrations for the week.
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['global', 'global_leader']
 ```
 
 <a name="TBDGlobalTeamTotals" id="TBDGlobalTeamTotals"></a>
@@ -102,8 +102,8 @@ access: ['TBD']
 
 ```yaml
 name: Summary of T1/T2 totals
-scope: local
-access: ['TBD']
+scope: global
+access: ['global', 'global_leader']
 ```
 
 <a name="TBDGlobalApplicationStatus" id="TBDGlobalApplicationStatus"></a>
@@ -111,7 +111,7 @@ access: ['TBD']
 
 ```yaml
 name: Summary of application status
-scope: local
+scope: unknown
 access: ['TBD']
 ```
 
@@ -120,7 +120,7 @@ access: ['TBD']
 
 ```yaml
 name: Summary of WDs by Applications/Team/Conversations to WD
-scope: local
+scope: unknown
 access: ['TBD']
 ```
 
@@ -129,7 +129,7 @@ access: ['TBD']
 
 ```yaml
 name: Summary of Original to repromise at Classroom 2.
-scope: local
+scope: unknown(regional?)
 access: ['TBD']
 ```
 
@@ -138,53 +138,55 @@ access: ['TBD']
 
 ```yaml
 name: Registration Effectiveness of closed courses
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['program_manager']
 ```
 
-<a name="TBD8" id="TBD8"></a>
-### TBD8
+<a name="TBDProgManagerTDO" id="TBDProgManagerTDO"></a>
+### TBDProgManagerTDO
 
 ```yaml
 name: TDO
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['program_manager']
 ```
 
-<a name="TBD9" id="TBD9"></a>
-### TBD9
+<a name="TBDProgManagerAppStats" id="TBDProgManagerAppStats"></a>
+### TBDProgManagerAppStats
+I suspect this is actually the same as the local TeamExpansion stats.
+Get more information on what this is actually about.
 
 ```yaml
 name: Stat of Applications
 scope: local
-access: ['TBD']
+access: ['program_manager']
 ```
 
-<a name="TBD10" id="TBD10"></a>
-### TBD10
+<a name="TBDProgramManagerGITW" id="TBDProgramManagerGITW"></a>
+### TBDProgramManagerGITW
 
 ```yaml
 name: GITW %
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['program_manager', 'TBD']
 ```
 
-<a name="TBD11" id="TBD11"></a>
-### TBD11
+<a name="TBDProgramManagerWD" id="TBDProgramManagerWD"></a>
+### TBDProgramManagerWD
 
 ```yaml
 name: Overall List of WDs by Applications/Team/Conversation to WD
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['program_manager', 'TBD']
 ```
 
-<a name="TBD12" id="TBD12"></a>
-### TBD12
+<a name="TBDProgramManagerCAPCPCGROSS" id="TBDProgramManagerCAPCPCGROSS"></a>
+### TBDProgramManagerCAPCPCGROSS
 
 ```yaml
 name: CAP & CPC Gross/Net numbers
-scope: local
-access: ['TBD']
+scope: unknown
+access: ['program_manager', 'TBD']
 ```
 
 <a name="UnknownRegPerParticipant" id="UnknownRegPerParticipant"></a>
@@ -194,7 +196,7 @@ access: ['TBD']
 ```yaml
 name: Registrations Per Participant
 scope: unknown
-access: ['program_manager']
+access: ['program_manager', 'TBD']
 ```
 
 <a name="LocalGitwClassroom" id="LocalGitwClassroom"></a>
