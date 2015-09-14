@@ -9,13 +9,13 @@ Summary % of promise week by week|[RegionScoreboard](#RegionScoreboard)|[#38](ht
 Summary Registration Effectiveness - % of closed courses|[RegionRegEffectiveness](#RegionRegEffectiveness)||yes
 Summary % of TDO against the number of CAP registrations for the week.|[TBDGlobalCAPReg](#TBDGlobalCAPReg)||yes
 Summary of T1/T2 totals|[RegionT1XSummary](#RegionT1XSummary)||yes
-Summary of application status|[TBDGlobalApplicationStatus](#TBDGlobalApplicationStatus)||yes
-Summary of WDs by Applications/Team/Conversations to WD|[TBDGlobalWithdrawSummary](#TBDGlobalWithdrawSummary)||yes
+Summary of application status|[TBDGlobalAppStatus](#TBDGlobalAppStatus)||yes
+Summary of WDs by Applications/Team/Conversations to WD|[TBDGlobalWithdraw](#TBDGlobalWithdraw)||yes
 Summary of Original to repromise at Classroom 2.|[TBDGlobalCR2Repromise](#TBDGlobalCR2Repromise)||yes
-TDO|[TBDProgManagerTDO](#TBDProgManagerTDO)||yes
-Stat of Applications|[TBDProgManagerAppStats](#TBDProgManagerAppStats)||yes
-GITW %|[TBDProgManagerGITW](#TBDProgManagerGITW)||yes
-Overall List of WDs by Applications/Team/Conversation to WD|[TBDProgManagerWD](#TBDProgManagerWD)||yes
+TDO|[TBDProgMgrTDO](#TBDProgMgrTDO)||yes
+Stat of Applications|[TBDProgMgrAppStats](#TBDProgMgrAppStats)||yes
+GITW %|[TBDProgMgrGITW](#TBDProgMgrGITW)||yes
+Overall List of WDs by Applications/Team/Conversation to WD|[TBDProgMgrWD](#TBDProgMgrWD)||yes
 CAP &amp; CPC Gross/Net numbers|[TBDProgMgrGrossNet](#TBDProgMgrGrossNet)||yes
 Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)||yes
 GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)|yes
@@ -132,10 +132,10 @@ access: global, global_leader
 This report shows for each city the team 1 expansion progress summarized by the number of applicants at each step in the application process, including withdraws.
 
 
-<a name="TBDGlobalApplicationStatus" id="TBDGlobalApplicationStatus"></a>
+<a name="TBDGlobalAppStatus" id="TBDGlobalAppStatus"></a>
 ### Summary of application status
 ```yaml
-id: TBDGlobalApplicationStatus
+id: TBDGlobalAppStatus
 scope: unknown
 access: TBD, global
 ```
@@ -145,10 +145,10 @@ access: TBD, global
 North america sheet -> Team1 / Team 2
 
 
-<a name="TBDGlobalWithdrawSummary" id="TBDGlobalWithdrawSummary"></a>
+<a name="TBDGlobalWithdraw" id="TBDGlobalWithdraw"></a>
 ### Summary of WDs by Applications/Team/Conversations to WD
 ```yaml
-id: TBDGlobalWithdrawSummary
+id: TBDGlobalWithdraw
 scope: unknown
 access: TBD, global
 ```
@@ -171,10 +171,10 @@ access: TBD, global
 Peter thinks this is a new report
 
 
-<a name="TBDProgManagerTDO" id="TBDProgManagerTDO"></a>
+<a name="TBDProgMgrTDO" id="TBDProgMgrTDO"></a>
 ### TDO
 ```yaml
-id: TBDProgManagerTDO
+id: TBDProgMgrTDO
 scope: unknown
 access: program_manager
 ```
@@ -183,10 +183,10 @@ access: program_manager
 
 
 
-<a name="TBDProgManagerAppStats" id="TBDProgManagerAppStats"></a>
+<a name="TBDProgMgrAppStats" id="TBDProgMgrAppStats"></a>
 ### Stat of Applications
 ```yaml
-id: TBDProgManagerAppStats
+id: TBDProgMgrAppStats
 scope: local
 access: program_manager
 ```
@@ -197,10 +197,10 @@ I suspect this is actually the same as the local TeamExpansion stats.
 Get more information on what this is actually about.
 
 
-<a name="TBDProgManagerGITW" id="TBDProgManagerGITW"></a>
+<a name="TBDProgMgrGITW" id="TBDProgMgrGITW"></a>
 ### GITW %
 ```yaml
-id: TBDProgManagerGITW
+id: TBDProgMgrGITW
 scope: unknown
 access: program_manager, TBD, global
 ```
@@ -209,10 +209,10 @@ access: program_manager, TBD, global
 
 
 
-<a name="TBDProgManagerWD" id="TBDProgManagerWD"></a>
+<a name="TBDProgMgrWD" id="TBDProgMgrWD"></a>
 ### Overall List of WDs by Applications/Team/Conversation to WD
 ```yaml
-id: TBDProgManagerWD
+id: TBDProgMgrWD
 scope: unknown
 access: program_manager, TBD, global
 ```
