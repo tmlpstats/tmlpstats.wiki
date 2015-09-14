@@ -1,217 +1,274 @@
-Report | Internal Name | Ticket
---- | --- | ---
-Stats Game by Game for quarter|[LocalScoreboard](#LocalScoreboard)|[#32](https://github.com/pdarg/tmlpstats/issues/32)
-Application Status - detailed|[LocalTeamExpansion](#LocalTeamExpansion)|[#34](https://github.com/pdarg/tmlpstats/issues/34)
-GITW list by name|[LocalGITWByName](#LocalGITWByName)|[#35](https://github.com/pdarg/tmlpstats/issues/35)
-TDO list by name|[LocalTDOByName](#LocalTDOByName)|[#36](https://github.com/pdarg/tmlpstats/issues/36)
-Accountability List with GITW and TDO provided|[LocalAccountability](#LocalAccountability)|[#37](https://github.com/pdarg/tmlpstats/issues/37)
-Summary % of promise week by week|[RegionScoreboard](#RegionScoreboard)|[#38](https://github.com/pdarg/tmlpstats/issues/38)
-Summary Registration Effectiveness - % of closed courses|[RegionRegEffectiveness](#RegionRegEffectiveness)|TBD
-Summary % of TDO against the number of CAP registrations for the week.|[TBD(GlobalCAPReg)](#TBDGlobalCAPReg)|TBD
-Summary of T1/T2 totals|[RegionT1XSummary](#RegionT1XSummary)|TBD
-Summary of application status|[TBD(GlobalApplicationStatus)](#TBDGlobalApplicationStatus)|TBD
-Summary of WDs by Applications/Team/Conversations to WD|[TBD(GlobalWithdrawSummary)](#TBDGlobalWithdrawSummary)|TBD
-Summary of Original to repromise at Classroom 2.|[TBD(GlobalCR2Repromise)](#TBDGlobalCR2Repromise)|TBD
-TDO|[TBD(ProgManagerTDO)](#TBDProgManagerTDO)|TBD
-Stat of Applications|[TBD(ProgManagerAppStats)](#TBDProgManagerAppStats)|TBD
-GITW %|[TBD(ProgramManagerGITW)](#TBDProgramManagerGITW)|TBD
-Overall List of WDs by Applications/Team/Conversation to WD|[TBD(ProgramManagerWD)](#TBDProgramManagerWD)|TBD
-CAP & CPC Gross/Net numbers|[TBD(pgmMgrGrossNet)](#TBDpgmMgrGrossNet)|TBD
-Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)|TBD
-GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)
-Stats Game by Game for current week|[TBD(15)](#TBD15)|TBD
+Report | Internal Name | Ticket | Questions
+--- | --- | --- | ---
+Stats Game by Game for quarter|[LocalScoreboard](#LocalScoreboard)|[#32](https://github.com/pdarg/tmlpstats/issues/32)|no
+Application Status - detailed|[LocalTeamExpansion](#LocalTeamExpansion)|[#34](https://github.com/pdarg/tmlpstats/issues/34)|no
+GITW list by name|[LocalGITWByName](#LocalGITWByName)|[#35](https://github.com/pdarg/tmlpstats/issues/35)|yes
+TDO list by name|[LocalTDOByName](#LocalTDOByName)|[#36](https://github.com/pdarg/tmlpstats/issues/36)|yes
+Accountability List with GITW and TDO provided|[LocalAccountability](#LocalAccountability)|[#37](https://github.com/pdarg/tmlpstats/issues/37)|no
+Summary % of promise week by week|[RegionScoreboard](#RegionScoreboard)|[#38](https://github.com/pdarg/tmlpstats/issues/38)|yes
+Summary Registration Effectiveness - % of closed courses|[RegionRegEffectiveness](#RegionRegEffectiveness)||yes
+Summary % of TDO against the number of CAP registrations for the week.|[TBDGlobalCAPReg](#TBDGlobalCAPReg)||yes
+Summary of T1/T2 totals|[RegionT1XSummary](#RegionT1XSummary)||yes
+Summary of application status|[TBDGlobalApplicationStatus](#TBDGlobalApplicationStatus)||yes
+Summary of WDs by Applications/Team/Conversations to WD|[TBDGlobalWithdrawSummary](#TBDGlobalWithdrawSummary)||yes
+Summary of Original to repromise at Classroom 2.|[TBDGlobalCR2Repromise](#TBDGlobalCR2Repromise)||yes
+TDO|[TBDProgManagerTDO](#TBDProgManagerTDO)||yes
+Stat of Applications|[TBDProgManagerAppStats](#TBDProgManagerAppStats)||yes
+GITW %|[TBDProgManagerGITW](#TBDProgManagerGITW)||yes
+Overall List of WDs by Applications/Team/Conversation to WD|[TBDProgManagerWD](#TBDProgManagerWD)||yes
+CAP &amp; CPC Gross/Net numbers|[TBDProgMgrGrossNet](#TBDProgMgrGrossNet)||yes
+Registrations Per Participant|[UnknownRegPerParticipant](#UnknownRegPerParticipant)||yes
+GITW report with actual names of team|[LocalGitwClassroom](#LocalGitwClassroom)|[#39](https://github.com/pdarg/tmlpstats/issues/39)|yes
+Stats Game by Game for current week|[LocalGameByGame](#LocalGameByGame)||yes
 
 <a name="LocalScoreboard" id="LocalScoreboard"></a>
-### LocalScoreboard
+### Stats Game by Game for quarter
+```yaml
+id: LocalScoreboard
+scope: local
+access: local, regional, global, global_leader, classroom_leader, program_manager
+```
 Local scoreboard is the "bread and butter" report that most team members will look at. It contains the status of the six major games, broken down by week for the whole quarter.
 
 Look at any stats sheet to get the games for this.
-```yaml
-name: Stats Game by Game for quarter
-scope: local
-access: ['all']
-```
+
 
 <a name="LocalTeamExpansion" id="LocalTeamExpansion"></a>
-### LocalTeamExpansion
-Application status is the breakdown of every current T1X and T2X applicants and where they are in their application process.
+### Application Status - detailed
 ```yaml
-name: Application Status - detailed
+id: LocalTeamExpansion
 scope: local
-access: ['all']
+access: local, regional, global, global_leader, classroom_leader, program_manager
 ```
+Application status is the breakdown of every current T1X and T2X applicants and where they are in their application process.
+
 
 <a name="LocalGITWByName" id="LocalGITWByName"></a>
-### LocalGITWByName
-I don't know what this is. give me more info?
+### GITW list by name
 ```yaml
-name: GITW list by name
+id: LocalGITWByName
 scope: local
-access: ['local']
+access: local
 ```
+**Questions:**
+ * Is there any reason to have this sheet separate from the local list with GITW and TDO provided?
+
+
 
 <a name="LocalTDOByName" id="LocalTDOByName"></a>
-### LocalTDOByName
-
+### TDO list by name
 ```yaml
-name: TDO list by name
+id: LocalTDOByName
 scope: local
-access: ['local']
+access: local
 ```
+**Questions:**
+ * Is there any reason to have this sheet separate from the accountabilities?
+
+
 
 <a name="LocalAccountability" id="LocalAccountability"></a>
-### LocalAccountability
-
+### Accountability List with GITW and TDO provided
 ```yaml
-name: Accountability List with GITW and TDO provided
+id: LocalAccountability
 scope: local
-access: ['TBD']
+access: TBD, global
 ```
 
+
 <a name="RegionScoreboard" id="RegionScoreboard"></a>
-### RegionScoreboard
-Find this report: `North America Sheet -> Scoreboard`
+### Summary % of promise week by week
+```yaml
+id: RegionScoreboard
+scope: regional
+access: global, global_leader
+```
+**Questions:**
+ * is this report the north america sheet - scoreboard tab?
 
 This scoreboard shows the current quarter for the region for the six major games; broken up by week and each column pair shows promise/actual for a week within the quarter.
 
 Effectively, it is almost exactly the local scoreboard except the promise/actual is the summation of the totals for the region.
-```yaml
-name: Summary % of promise week by week
-scope: regional
-access: ['global', 'global_leader']
-```
+
 
 <a name="RegionRegEffectiveness" id="RegionRegEffectiveness"></a>
-### RegionRegEffectiveness
-Find this report: `North America Sheet -> Registration Fulfillment`
+### Summary Registration Effectiveness - % of closed courses
+```yaml
+id: RegionRegEffectiveness
+scope: regional
+access: global, global_leader, program_manager
+```
+**Questions:**
+ * Is this report the same as `North America Sheet -&gt; Registration Fulfillment`?
 
 For courses upcoming and closed courses, for this quarter, each city in its own row, this report shows the registration fulfillment effectiveness of CAP courses and the percentage of courses above and below the 80% reg fulfillment mark.
 
 In addition, the existing report shows outstanding apps and apps that have not moved for T1X and T2x
-```yaml
-name: Summary Registration Effectiveness - % of closed courses
-scope: regional
-access: ['global', 'global_leader', 'program_manager']
-```
+
 
 <a name="TBDGlobalCAPReg" id="TBDGlobalCAPReg"></a>
-### TBDGlobalCAPReg
-Peter thinks this is a new report. needs clarification.
+### Summary % of TDO against the number of CAP registrations for the week.
 ```yaml
-name: Summary % of TDO against the number of CAP registrations for the week.
+id: TBDGlobalCAPReg
 scope: unknown
-access: ['global', 'global_leader']
+access: global, global_leader
 ```
+**Questions:**
+ * Is this a new report? Peter seems to believe so. What should it look like?
+
+Peter thinks this is a new report. needs clarification.
+
 
 <a name="RegionT1XSummary" id="RegionT1XSummary"></a>
-### RegionT1XSummary
-Find this report: `North America Sheet -> Team 1 Summary`
+### Summary of T1/T2 totals
+```yaml
+id: RegionT1XSummary
+scope: regional
+access: global, global_leader
+```
+**Questions:**
+ * Is this the same report as `North America Sheet -&gt; Team 1 Summary` ?
 
 This report shows for each city the team 1 expansion progress summarized by the number of applicants at each step in the application process, including withdraws.
-```yaml
-name: Summary of T1/T2 totals
-scope: region
-access: ['global', 'global_leader']
-```
+
 
 <a name="TBDGlobalApplicationStatus" id="TBDGlobalApplicationStatus"></a>
-### TBDGlobalApplicationStatus
-North america sheet -> Team1 / Team 2
+### Summary of application status
 ```yaml
-name: Summary of application status
+id: TBDGlobalApplicationStatus
 scope: unknown
-access: ['TBD']
+access: TBD, global
 ```
+**Questions:**
+ * is this only at the north america / global level? do you want east/west regional?
+
+North america sheet -> Team1 / Team 2
+
 
 <a name="TBDGlobalWithdrawSummary" id="TBDGlobalWithdrawSummary"></a>
-### TBDGlobalWithdrawSummary
-Peter thinks this is a new report. Needs clarification.
+### Summary of WDs by Applications/Team/Conversations to WD
 ```yaml
-name: Summary of WDs by Applications/Team/Conversations to WD
+id: TBDGlobalWithdrawSummary
 scope: unknown
-access: ['TBD']
+access: TBD, global
 ```
+**Questions:**
+ * Is this a new report? Peter thinks so. What should it look like?
+
+Peter thinks this is a new report. Needs clarification.
+
 
 <a name="TBDGlobalCR2Repromise" id="TBDGlobalCR2Repromise"></a>
-### TBDGlobalCR2Repromise
-Peter thinks this is a new report
+### Summary of Original to repromise at Classroom 2.
 ```yaml
-name: Summary of Original to repromise at Classroom 2.
-scope: unknown(regional?)
-access: ['TBD']
+id: TBDGlobalCR2Repromise
+scope: unknown
+access: TBD, global
 ```
+**Questions:**
+ * Is this a new report? Peter thinks so. What should it look like?
+
+Peter thinks this is a new report
+
 
 <a name="TBDProgManagerTDO" id="TBDProgManagerTDO"></a>
-### TBDProgManagerTDO
-
+### TDO
 ```yaml
-name: TDO
+id: TBDProgManagerTDO
 scope: unknown
-access: ['program_manager']
+access: program_manager
 ```
+**Questions:**
+ * Is this a similar view to the local statisticians TDO stats?
+
+
 
 <a name="TBDProgManagerAppStats" id="TBDProgManagerAppStats"></a>
-### TBDProgManagerAppStats
-I suspect this is actually the same as the local TeamExpansion stats.
-
-Get more information on what this is actually about.
+### Stat of Applications
 ```yaml
-name: Stat of Applications
+id: TBDProgManagerAppStats
 scope: local
-access: ['program_manager']
+access: program_manager
 ```
+**Questions:**
+ * Is this report the same as the local TeamExpansion stats? If not, how does it differ?
 
-<a name="TBDProgramManagerGITW" id="TBDProgramManagerGITW"></a>
-### TBDProgramManagerGITW
+I suspect this is actually the same as the local TeamExpansion stats.
+Get more information on what this is actually about.
 
+
+<a name="TBDProgManagerGITW" id="TBDProgManagerGITW"></a>
+### GITW %
 ```yaml
-name: GITW %
+id: TBDProgManagerGITW
 scope: unknown
-access: ['program_manager', 'TBD']
+access: program_manager, TBD, global
 ```
+**Questions:**
+ * What should this chart be?
 
-<a name="TBDProgramManagerWD" id="TBDProgramManagerWD"></a>
-### TBDProgramManagerWD
 
+
+<a name="TBDProgManagerWD" id="TBDProgManagerWD"></a>
+### Overall List of WDs by Applications/Team/Conversation to WD
 ```yaml
-name: Overall List of WDs by Applications/Team/Conversation to WD
+id: TBDProgManagerWD
 scope: unknown
-access: ['program_manager', 'TBD']
+access: program_manager, TBD, global
 ```
+**Questions:**
+ * What should this chart be? Is there an existing equivalent?
 
-<a name="TBDpgmMgrGrossNet" id="TBDpgmMgrGrossNet"></a>
-### TBDpgmMgrGrossNet
 
+
+<a name="TBDProgMgrGrossNet" id="TBDProgMgrGrossNet"></a>
+### CAP &amp; CPC Gross/Net numbers
 ```yaml
-name: CAP & CPC Gross/Net numbers
+id: TBDProgMgrGrossNet
 scope: unknown
-access: ['program_manager', 'TBD']
+access: program_manager, TBD, global
 ```
+**Questions:**
+ * What should this chart be? Is there an existing equivalent?
+
+
 
 <a name="UnknownRegPerParticipant" id="UnknownRegPerParticipant"></a>
-### UnknownRegPerParticipant
-**NOTE** Unknown whether this is reg per participant global by center or local.
+### Registrations Per Participant
 ```yaml
-name: Registrations Per Participant
+id: UnknownRegPerParticipant
 scope: unknown
-access: ['program_manager', 'TBD']
+access: program_manager, TBD, global
 ```
+**Questions:**
+ * Unknown whether this is reg per participant global by center or local.
+
+**NOTE** Unknown whether this is reg per participant global by center or local.
+
 
 <a name="LocalGitwClassroom" id="LocalGitwClassroom"></a>
-### LocalGitwClassroom
-Unsure what this report is exactly. Is it the same as the other local GITW report?
+### GITW report with actual names of team
 ```yaml
-name: GITW report with actual names of team
+id: LocalGitwClassroom
 scope: local
-access: ['classroom_leader', 'regional', 'global']
+access: classroom_leader
 ```
+**Questions:**
+ * Is this the same as the local statisticians GITW report?
 
-<a name="TBD15" id="TBD15"></a>
-### TBD15
-(James) I'm not sure what this is exactly. Is it any different from the local version?
+Unsure what this report is exactly. Is it the same as the other local GITW report?
+
+
+<a name="LocalGameByGame" id="LocalGameByGame"></a>
+### Stats Game by Game for current week
 ```yaml
-name: Stats Game by Game for current week
+id: LocalGameByGame
 scope: local
-access: ['classroom_leader']
+access: classroom_leader
 ```
+**Questions:**
+ * Is this the same as the local statisticians GITW report?
+
+(James) I'm not sure what this is exactly. Is it any different from the local version?
+
 
