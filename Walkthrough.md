@@ -16,10 +16,10 @@ These are the ones you will most be working with to work on the application
 
 |Folder|Purpose|Additional notes|
 |------|-------|----------------|
-|`src/app`|[Models](#Models)|Define database tables|
-|`src/app/Http`|[HTTP Application](#HTTP)|Everything for handling web requests.|
+|`src/app`|[Models](#models)|Define database tables|
+|`src/app/Http`|[HTTP Application](#http)|Everything for handling web requests.|
 |`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|Web requests go to actions here|
-|`src/app/Reports`|[Reports Support](#Reports)|Definitions and support code for building reports|
+|`src/app/Reports`|[Reports Support](#reports)|Definitions and support code for building reports|
 |`src/resources/views`|[Views](#Views)|Templates for how to render a page|
 |`src/tests/unit`|[Tests](#Tests)|Unit tests|
 
@@ -28,18 +28,26 @@ These are the ones you will most be working with to work on the application
 |Folder|Purpose|Additional notes|
 |------|-------|----------------|
 |`src/app/Http/Middleware`|[Middleware](#HTTP-Middleware)|utility code to provide additional functionality to controllers|
-|`src/config`|[Configuration](#Configuration)|Configuration helps set up the application, mostly you don't need to edit it|
+|`src/config`|[Configuration](#configuration)|Configuration helps set up the application, mostly you don't need to edit it|
 TODO
 
 #### Models
 
-Models are blah de blah de blah
+Models are classes, each of which represent a database table. You use models to interact with the database from other parts of application code.
 
 #### HTTP
 
-HTTP is Blah de Blah blah blah blah
+The HTTP folder is where the primary code lives which deals with requests coming in from the web.
 
 <a name="HTTP-Controllers"></a>
 **Controllers**
 
-A controller is a something something something
+A controller is the primary entry point for web requests to the application. More on this soon.
+
+#### Views
+
+Views are written as [Blade Templates](http://laravel.com/docs/4.2/templates#blade-templating) which is a templating format that adds helpful directives for rendering, also features like block inheritance, combined with still being able to go into PHP-mode to do PHP-esque things.
+
+#### Reports
+
+The reports folder has the reporting framework code. more on this soon.
