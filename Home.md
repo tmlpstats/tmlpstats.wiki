@@ -1,3 +1,3 @@
 Welcome to the tmlpstats wiki!
 
-[Reports][Reports]
+[[Reports|Reports]]
