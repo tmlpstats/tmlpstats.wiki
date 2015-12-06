@@ -3,8 +3,8 @@
 We're going to go through how to navigate the structure of the TMLP stats application and then a walkthrough of how to find common things in the application.
 
  * [Basic Overview](#basic-overview)
- * [Example 1 - Global Report](#example-1-global-report)
- * [Example 2 - Local Report](#example-2-local-report)
+ * [Example 1 - Global Report](#example-1---global-report)
+ * [Example 2 - Local Report](#example-2---local-report)
 
 ## Basic overview
 
