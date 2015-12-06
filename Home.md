@@ -1,3 +1,5 @@
 Welcome to the tmlpstats wiki!
 
-[[Reports|Reports]]
+## Wiki Pages
+* [[Reports|Reports]] lists information (mostly auto-generated) about reports
+* [[Code Walkthrough|Walkthrough]] of the codebase
