@@ -15,6 +15,7 @@ All of the important code is within the `src/` folder of the tmlpstats repo; and
 These are the ones you will most be working with to work on the application
 
 |Folder|Purpose|Additional notes|
+|------|-------|----------------|
 |`src/app`|[Models](#Models)|Define database tables|
 |`src/app/Http`|[HTTP Application](#HTTP)|Everything to do with handling web requests.|
 |`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|Web requests hit a controller first and perform an action|
@@ -25,6 +26,7 @@ These are the ones you will most be working with to work on the application
 **Less important folders**
 
 |Folder|Purpose|Additional notes|
+|------|-------|----------------|
 |`src/app/Http/Middleware`|[Middleware](#HTTP-Middleware)|utility code to provide additional functionality to controllers|
 |`src/config`|[Configuration](#Configuration)|Configuration helps set up the application, mostly you don't need to edit it|
 TODO
