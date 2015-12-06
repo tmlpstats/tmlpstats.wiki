@@ -59,11 +59,11 @@ The reports folder has the reporting framework code. more on this soon.
 
 **Phase 1: initial request**
 
-You make a request to `http://tmlpstats.com/globalreports/10` to get a global report. The route in [`app/Http/routes.php`][routes-global-report] says the controller to handle this is called `GlobalReportController`.
+1. You make a request to `http://tmlpstats.com/globalreports/10` to get a global report. The route in [`app/Http/routes.php`][routes-global-report] says the controller to handle this is called `GlobalReportController`.
 
-[`app/Http/Controllers/GlobalReportController.php`][global-report__show] is fired up, and the [`show`][global-report__show] method is called. This method checks you have authorization to perform the action, and then renders a blade template.
+2. [`app/Http/Controllers/GlobalReportController.php`][global-report__show] is fired up, and the [`show`][global-report__show] method is called. This method checks you have authorization to perform the action, and then renders a blade template.
 
-[`resources/views/globalreports/show.blade.php`][global-report-show-blade] is rendered using the blade template functionality to display your global 1
+3. [`resources/views/globalreports/show.blade.php`][global-report-show-blade] is rendered using the blade template functionality to display your global 1
 
 **Phase 2: showing report tab**
 
