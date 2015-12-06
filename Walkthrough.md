@@ -17,8 +17,8 @@ These are the ones you will most be working with to work on the application
 |Folder|Purpose|Additional notes|
 |------|-------|----------------|
 |`src/app`|[Models](#Models)|Define database tables|
-|`src/app/Http`|[HTTP Application](#HTTP)|Everything to do with handling web requests.|
-|`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|Web requests hit a controller first and perform an action|
+|`src/app/Http`|[HTTP Application](#HTTP)|Everything for handling web requests.|
+|`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|Web requests go to actions here|
 |`src/app/Reports`|[Reports Support](#Reports)|Definitions and support code for building reports|
 |`src/resources/views`|[Views](#Views)|Templates for how to render a page|
 |`src/tests/unit`|[Tests](#Tests)|Unit tests|
