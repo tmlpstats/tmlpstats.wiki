@@ -2,10 +2,13 @@
 
 We're going to go through how to navigate the structure of the TMLP stats application and then a walkthrough of how to find common things in the application.
 
+ * [Basic Overview](#basic-overview)
+ * [Example 1 - Global Report](#example-1-global-report)
+ * [Example 2 - Local Report](#example-2-local-report)
+
 ## Basic overview
 
-The tmlpstats web application is written in PHP using the Laravel(http://laravel.com/) framework. Laravel is a MVC framework in its design and the layout of the files feels a lot more like application frameworks in other languages such as Ruby on Rails or Django than more "traditional" PHP where each action is directly sent to some `.php` file.
-
+The tmlpstats web application is written in PHP using the [Laravel](http://laravel.com/) framework. Laravel is a MVC framework in its design and the layout of the files feels a lot more like application frameworks in other languages such as Ruby on Rails or Django than more "traditional" PHP where each action is directly sent to some `.php` file.
 
 ### Folder Layout
 All of the important code is within the `src/` folder of the tmlpstats repo; and the majority of the actual "meat" of the application is furthermore inside `src/app/`
@@ -14,14 +17,14 @@ All of the important code is within the `src/` folder of the tmlpstats repo; and
 
 These are the ones you will most be working with to work on the application
 
-|Folder|Purpose|Additional notes|
-|------|-------|----------------|
-|`src/app`|[Models](#models)|Define database tables|
-|`src/app/Http`|[HTTP Application](#http)|Everything for handling web requests.|
-|`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|Web requests go to actions here|
-|`src/app/Reports`|[Reports Support](#reports)|Definitions and support code for building reports|
-|`src/resources/views`|[Views](#Views)|Templates for how to render a page|
-|`src/tests/unit`|[Tests](#Tests)|Unit tests|
+|Folder|Purpose|
+|------|-------|
+|`src/app`|[Models](#models)|
+|`src/app/Http`|[HTTP Application](#http)|
+|`src/app/Http/Controllers`|[Controllers](#HTTP-Controllers)|
+|`src/app/Reports`|[Reports Support](#reports)|
+|`src/resources/views`|[Views](#Views)|
+|`src/tests/unit`|[Tests](#Tests)|
 
 **Less important folders**
 
@@ -51,3 +54,32 @@ Views are written as [Blade Templates](http://laravel.com/docs/4.2/templates#bla
 #### Reports
 
 The reports folder has the reporting framework code. more on this soon.
+
+## Example 1 - Global Report
+
+**Phase 1: initial request**
+
+You make a request to `http://tmlpstats.com/globalreports/10` to get a global report. The route in [`app/Http/routes.php`][routes-global-report] says the controller to handle this is called `GlobalReportController`.
+
+[`app/Http/Controllers/GlobalReportController.php`][global-report__show] is fired up, and the [`show`][global-report__show] method is called. This method checks you have authorization to perform the action, and then renders a blade template.
+
+[`resources/views/globalreports/show.blade.php][global-report-show-blade] is rendered using the blade template functionality to display your global 1
+
+**Phase 2: showing report tab**
+
+The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: toDO
+
+This hits the [`dispatchReport`][[dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController][dispatch-abstract__dispatchReport]. 
+
+This now dispatches actions via the [`runDispatcher`][global-report__runDispatcher] method: 
+
+[routes-global-report]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/routes.php#L35
+[global-report__show]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L80
+[global-report__runDispatcher]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L180
+[global-report-show-blade]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/show.blade.php
+[dispatch-abstract__dispatchReport]: 
+https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/ReportDispatchAbstractController.php#L80
+
+## Example 2 - Local Report
+
+TODO
