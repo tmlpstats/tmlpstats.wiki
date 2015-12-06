@@ -67,11 +67,17 @@ The reports folder has the reporting framework code. more on this soon.
 
 **Phase 2: showing report tab**
 
-The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: toDO
+1. The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: toDO
 
-This hits the [`dispatchReport`][dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController`][dispatch-abstract__dispatchReport]. 
+2. This hits the [`dispatchReport`][dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController`][dispatch-abstract__dispatchReport]. 
 
-This now dispatches actions via the [`runDispatcher`][GlobalReport__runDispatcher] method: 
+3. This now dispatches actions via the [`runDispatcher`][GlobalReport__runDispatcher] method: 
+
+4. The runDispatcher now calls getRatingSummary which loads some data and prepares it for presentation. TODO links
+
+5. It enlists the help of the [`app/Reports/Arrangements/RegionByRating`][RegionByRating] [arrangement](#Reports-Arrangements) to format the data for presentation
+
+6. It now renders via template TODO
 
 [routes-global-report]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/routes.php#L35
 [global-report__show]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L80
@@ -79,6 +85,7 @@ This now dispatches actions via the [`runDispatcher`][GlobalReport__runDispatche
 [global-report-show-blade]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/show.blade.php
 [dispatch-abstract__dispatchReport]: 
 https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/ReportDispatchAbstractController.php#L80
+[RegionByRating]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Reports/Arrangements/RegionByRating.php#L180
 
 ## Example 2 - Local Report
 
