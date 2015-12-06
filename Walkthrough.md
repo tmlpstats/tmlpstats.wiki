@@ -63,19 +63,19 @@ You make a request to `http://tmlpstats.com/globalreports/10` to get a global re
 
 [`app/Http/Controllers/GlobalReportController.php`][global-report__show] is fired up, and the [`show`][global-report__show] method is called. This method checks you have authorization to perform the action, and then renders a blade template.
 
-[`resources/views/globalreports/show.blade.php][global-report-show-blade] is rendered using the blade template functionality to display your global 1
+[`resources/views/globalreports/show.blade.php`][global-report-show-blade] is rendered using the blade template functionality to display your global 1
 
 **Phase 2: showing report tab**
 
 The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: toDO
 
-This hits the [`dispatchReport`][[dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController][dispatch-abstract__dispatchReport]. 
+This hits the [`dispatchReport`][dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController`][dispatch-abstract__dispatchReport]. 
 
-This now dispatches actions via the [`runDispatcher`][global-report__runDispatcher] method: 
+This now dispatches actions via the [`runDispatcher`][GlobalReport__runDispatcher] method: 
 
 [routes-global-report]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/routes.php#L35
 [global-report__show]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L80
-[global-report__runDispatcher]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L180
+[GlobalReport__runDispatcher]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L180
 [global-report-show-blade]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/show.blade.php
 [dispatch-abstract__dispatchReport]: 
 https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/ReportDispatchAbstractController.php#L80
