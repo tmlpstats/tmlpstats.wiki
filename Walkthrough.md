@@ -76,7 +76,7 @@ The reports folder has the reporting framework code. more on this soon.
 
 5. It enlists the help of the [`app/Reports/Arrangements/RegionByRating`][RegionByRating] [arrangement](#Reports-Arrangements) to format the data for presentation
 
-6. It now renders via template [`ratingsummary.blade.php`][view__ratingsummary]
+6. It now renders via template [`ratingsummary.blade.php`][view_ratingsummary]
 
 [routes-global-report]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/routes.php#L35
 [global-report__show]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L80
