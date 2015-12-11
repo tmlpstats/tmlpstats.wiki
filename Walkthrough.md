@@ -32,7 +32,6 @@ These are the ones you will most be working with to work on the application
 |------|-------|----------------|
 |`src/app/Http/Middleware`|[Middleware](#HTTP-Middleware)|utility code to provide additional functionality to controllers|
 |`src/config`|[Configuration](#configuration)|Configuration helps set up the application, mostly you don't need to edit it|
-TODO
 
 #### Models
 
@@ -67,26 +66,27 @@ The reports folder has the reporting framework code. more on this soon.
 
 **Phase 2: showing report tab**
 
-1. The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: toDO
+1. The page now comes up, and the first viewed item is the ratings summary tab. This triggers a new request under the hood via AJAX: `/globalreports/<id>/ratingsummary`
 
 2. This hits the [`dispatchReport`][dispatch-abstract__dispatchReport] method which is actually in the controller's base class [`ReportDispatchAbstractController`][dispatch-abstract__dispatchReport]. 
 
 3. This now dispatches actions via the [`runDispatcher`][GlobalReport__runDispatcher] method: 
 
-4. The runDispatcher now calls getRatingSummary which loads some data and prepares it for presentation. TODO links
+4. The runDispatcher now calls [getRatingSummary][GlobalReport__getRatingSummary] which loads some data and prepares it for presentation.
 
 5. It enlists the help of the [`app/Reports/Arrangements/RegionByRating`][RegionByRating] [arrangement](#Reports-Arrangements) to format the data for presentation
 
-6. It now renders via template TODO
+6. It now renders via template [`ratingsummary.blade.php`][view__ratingsummary]
 
 [routes-global-report]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/routes.php#L35
 [global-report__show]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L80
 [GlobalReport__runDispatcher]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L180
+[GlobalReport__getRatingSummary]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/GlobalReportController.php#L239
 [global-report-show-blade]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/show.blade.php
 [dispatch-abstract__dispatchReport]: 
 https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/ReportDispatchAbstractController.php#L80
 [RegionByRating]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Reports/Arrangements/RegionByRating.php#L180
-
+[view_ratingsummary]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/details/ratingsummary.blade.php
 ## Example 2 - Local Report
 
 TODO
