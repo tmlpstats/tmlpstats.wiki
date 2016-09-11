@@ -8,7 +8,7 @@ These add ECMAscript 5/6 features to browsers which are missing them, primarily 
 Ponyfills do so in a 'safer' way by not editing the original class object but simply providing an alternate method.
 
 ### array-find
-Adds `Array.prototype.find` - missing in IE9-11
+Adds [`Array.prototype.find`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) - missing in IE9-11
 
 Usage: 
 ```javascript
@@ -20,7 +20,7 @@ arrayFind(a, (x) => x > 2) // returns 7, which is the first element found which 
 ```
 
 ### object-assign
-Adds `Object.assign` - missing in IE9-11 and mobile.
+Adds [`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) - missing in IE9-11 and mobile.
 
 This is used often in Redux reducers to avoid mutating an object.
 
@@ -32,10 +32,10 @@ var foo = objectAssign({}, obj1, {a: 9})
 ```
 
 ### es6-promise
-Provides the Promise builtin for IE9-11. Required by fetch and also for some other code working with promises.
+Provides the [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) builtin for IE9-11. Required by fetch and also for some other code working with promises.
 
 ### fetch-ponyfill
-Adds the [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalFetch/fetch) builtin and also `Request` and `Response` classes - Currently a WhatWG spec and not available in most browsers natively. Think `jQuery.ajax` but built in with intention of cross-compatibility across node and browsers
+Adds the [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalFetch/fetch) builtin and also `Request` and `Response` classes - Currently a [WhatWG spec](https://fetch.spec.whatwg.org/) and not available in most browsers natively. Think `jQuery.ajax` but built in with intention of cross-compatibility across node and browsers
 
 
 ## General Utilities
@@ -126,7 +126,6 @@ These help make either the redux experience more usable or add some functionalit
 These allow you to turn any action creator into a "thunk" - Basically a thunk is a function that will be called with a pointer to dispatch and the getState, and can dispatch more actions, even after the thunk is done executing (allowing you to do asynchronous calls, for example).  
 
 Furthermore, the result of a thunk is also returned to the caller of `dispatch`, which we typically use to pass a `Promise` back out that the caller can chain onto.
-
 
 ### redux-responsive
 
