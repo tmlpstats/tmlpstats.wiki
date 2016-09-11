@@ -111,3 +111,42 @@ Above returns something like:
 }
 */
 ```
+Normalizr is very handy for taking JSON responses from the API and turning them into more redux-friendly objects for managing a collection.
+
+### reselect
+
+Reselect works well with Redux, but is not attached to redux either. It lets you memoize the result of expensive data transformation on some input data in a different format, often in your `mapStateToProps` function but also sometimes in components and reducers as well.
+
+## Redux Enhancers/Middleware
+
+These help make either the redux experience more usable or add some functionality to the store.
+
+### redux-thunk
+
+These allow you to turn any action creator into a "thunk" - Basically a thunk is a function that will be called with a pointer to dispatch and the getState, and can dispatch more actions, even after the thunk is done executing (allowing you to do asynchronous calls, for example).  
+
+Furthermore, the result of a thunk is also returned to the caller of `dispatch`, which we typically use to pass a `Promise` back out that the caller can chain onto.
+
+
+### redux-responsive
+
+This adds the `browser` object to the redux store, which will key off of browser transitions across given size boundaries. This allows you to write responsive code using browser.greaterThan and lessThan.
+
+```javascript
+
+// This is assuming you mapped state.browser in mapStateToProps
+class MyComponent {
+  render() {
+    const { browser } = this.props
+    if (browser.greaterThan.large) {
+      return <div>LARGE</div>
+    } else {
+      return <div>not large</div>
+    }
+  }
+}
+```
+
+### react-router-redux
+
+This dispatches actions whenever the URL changes, so that the state of react-router is held within redux, and subsequently URL changes are visible to react reducers
