@@ -1,0 +1,113 @@
+# NPM Libraries
+
+A brief explanation of the libraries we're using, what they're good for, and how to use them.
+
+## Ponyfill/Polyfill
+
+These add ECMAscript 5/6 features to browsers which are missing them, primarily IE/safari and mobile browsers.
+Ponyfills do so in a 'safer' way by not editing the original class object but simply providing an alternate method.
+
+### array-find
+Adds `Array.prototype.find` - missing in IE9-11
+
+Usage: 
+```javascript
+import { arrayFind } from '../reusable/ponyfill'
+
+var a = [1, 2, 7, 3]
+
+arrayFind(a, (x) => x > 2) // returns 7, which is the first element found which matches the candidate function
+```
+
+### object-assign
+Adds `Object.assign` - missing in IE9-11 and mobile.
+
+This is used often in Redux reducers to avoid mutating an object.
+
+Usage:
+```javascript
+import { objectAssign } from '../reusable/ponyfill'
+const obj1 = {x: 11}
+var foo = objectAssign({}, obj1, {a: 9})
+```
+
+### es6-promise
+Provides the Promise builtin for IE9-11. Required by fetch and also for some other code working with promises.
+
+### fetch-ponyfill
+Adds the [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalFetch/fetch) builtin and also `Request` and `Response` classes - Currently a WhatWG spec and not available in most browsers natively. Think `jQuery.ajax` but built in with intention of cross-compatibility across node and browsers
+
+
+## General Utilities
+
+### lodash
+This is a big toolkit of general utilities for working with arrays and objects, provides things like getters, mapping, pruning, filtering, and such based on candidate functions or arrays. Too many things to list here, but think of it as similar to all the utility stuff that is in jQuery minus the DOM selectors and minus ajax
+
+An important facet of lodash is that you can import only the functions from lodash you want, rather than the whole kit & caboodle - lets us keep our distribution size small.
+
+```javascript
+
+import objectPick from 'lodash/pick'
+
+const x = {a: 9, b: 10, c: 11, d: 12}
+objectPick(x, ['a', 'b'])  // returns a copy of x with only properties 'a' and 'b'
+```
+
+### normalizr
+
+Takes nested resources (single child and one-to-many) and turns them into references to the IDs, and normalizes/deduplicates the child resources into a dictionary keyed by the ID.
+
+```javascript
+
+import { Schema, arrayOf } from 'normalizr'
+
+export const TeamMember = Schema('team_members')
+export const Person = Schema('people')
+export const Center = Schema('centers', {idAttribute: 'abbreviation'})
+
+Center.define({
+  team_members: arrayOf(TeamMember)
+})
+
+TeamMember.define({
+  person: Person
+})
+
+/// Maybe in another file
+import { normalize } from 'normalizr'
+import { Center } from './data'
+
+const v = { 
+  id: 123,
+  abbreviation: 'CN', 
+  name: 'City Name',
+  team_members: [
+      { id: 1, name: 'Bob'},
+      { id: 2, name: 'Joe'},
+      { id: 3, name: 'Anne'},
+  ]
+}
+
+var n = normalize(v, Center)
+/*
+Above returns something like:
+
+{ 
+  entities: {
+      team_members: {
+         1: { id: 1, name: 'Bob'},
+         2: { id: 2, name: 'Joe'},
+         [...]
+      },
+      centers: {
+        'CN': {
+          id: 123,
+          abbreviation: 'CN', 
+          name: 'City Name',
+          team_members: [1, 2, 3]
+        }
+     }
+   }
+}
+*/
+```
