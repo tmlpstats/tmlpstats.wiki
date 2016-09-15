@@ -32,12 +32,12 @@ $ cd ~/dev/tmlpstats
 $ vagrant up
 ```
 
-## For Hyper-V in Windows 8.1
+### For Hyper-V in Windows 8.1
 
 ### Clone Repo
 ```
-$ cd ...\dev
-$ git clone https://github.com/tmlpstats/tmlpstats
+C:> cd dev
+C:> git clone https://github.com/tmlpstats/tmlpstats
 ```
 
 ### Enable Hyper-V
@@ -48,14 +48,14 @@ Create a network Virtual Switch on Hyper-V. Open Hyper-V Manager, go to Action -
 
 ### Download and install Vagrant
 
-After installing VirtualBox, download and install vagrant:
+After setting up Hyper-V, download and install vagrant:
 `https://www.vagrantup.com/`
 
 ### Start Your dev VM
 Now that vagrant is installed, from the command line, change directory into the git repo you cloned earlier and run vagrant up.
 ```
-$ cd ~/dev/tmlpstats
-$ vagrant up
+C:> cd dev\tmlpstats
+C:> vagrant up
 ```
 
 Wait for the scripts to complete. This will take a while the first time since Vagrant has to download the base image. The scripts will download and install all of the packages needed to run the TMLP Stats project locally.
@@ -65,8 +65,14 @@ If you need to see paths or default passwords, check inside the `ansible/playboo
 Your VM should now be ready to go.
 
 You can add an entry to your hosts file for ease of testing:
+For OSX/Linux:
 ```
 $ echo '192.168.56.102  vagrant.tmlpstats.com' | sudo tee -a /etc/hosts"
+```
+For Hyper-V:
+Edit C:\Windows\System32\drivers\etc\hosts to add a line, where "xxx" is the IP of the guest machine, also displayed when running "vagrant up":
+```
+192.168.xxx.xxx	vagrant.tmlpstats.com
 ```
 
 View the application in your browser. Visit: `http://vagrant.tmlpstats.com/`
