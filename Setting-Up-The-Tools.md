@@ -65,12 +65,12 @@ If you need to see paths or default passwords, check inside the `ansible/playboo
 
 Your VM should now be ready to go.
 
-You can add an entry to your hosts file for ease of testing:
+You can add an entry to your hosts file for ease of testing: 
 For OSX/Linux:
 ```
 $ echo '192.168.56.102  vagrant.tmlpstats.com' | sudo tee -a /etc/hosts"
 ```
-For Hyper-V:
+For Hyper-V: 
 Edit C:\Windows\System32\drivers\etc\hosts to add a line, where "xxx" is the IP of the guest machine, also displayed when running "vagrant up":
 ```
 192.168.xxx.xxx	vagrant.tmlpstats.com
