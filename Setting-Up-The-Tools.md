@@ -7,8 +7,7 @@
 
 
 ## Installing:
-This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux, and Hyper-V in Windows 8.1.
-Please read all of these instructions first.
+This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux, and Hyper-V in Windows 8.1, Windows Server 2012 R2 or later. Please read all of these instructions first.
 
 ## For OSX/Linux
 
@@ -32,7 +31,7 @@ $ cd ~/dev/tmlpstats
 $ vagrant up
 ```
 
-## For Hyper-V in Windows 8.1
+## For Hyper-V in Windows 8.1 or later
 
 ### Clone Repo
 ```
@@ -42,7 +41,7 @@ C:> git clone https://github.com/tmlpstats/tmlpstats
 
 ### Enable Hyper-V
 
-Vagrant uses Hyper-V to run its virtual machines. Make sure Hyper-V is enabled in Windows 8.1, and Hyper-V Manager is installed. This can be done through Windows Control Panel -> Programs and Features -> Turn Windows features on or off -> Hyper-V. Note: when Hyper-V is enabled, all other virtual boxes, such as VirtualBox, will be unable to run.
+Vagrant uses Hyper-V to run its virtual machines. Make sure Hyper-V is enabled in Windows, and Hyper-V Manager is installed. This can be done through Windows Control Panel -> Programs and Features -> Turn Windows features on or off -> Hyper-V. Note: when Hyper-V is enabled, all other virtual boxes, such as VirtualBox, will be unable to run.
 
 Create a network Virtual Switch on Hyper-V. Open Hyper-V Manager, go to Action -> Virtual Switch Manager. Create a virtual network switch using "External" type, on the internet connection of the host machine.
 
