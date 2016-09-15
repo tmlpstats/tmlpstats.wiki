@@ -57,7 +57,7 @@ C:> cd dev\tmlpstats
 C:> vagrant up
 ```
 
-## For All Virtual Platforms (examples given in Linux)
+## For All Virtual Platforms (using OSX/Linux syntax)
 Wait for the scripts to complete. This will take a while the first time since Vagrant has to download the base image. The scripts will download and install all of the packages needed to run the TMLP Stats project locally.
 
 If you need to see paths or default passwords, check inside the `ansible/playbook.yml`.
@@ -74,8 +74,6 @@ Edit `C:\Windows\System32\drivers\etc\hosts` and add a line, where "xxx" is the 
 ```
 xxx.xxx.xxx.xxx	vagrant.tmlpstats.com
 ```
-
-## For All Platforms (using Linux as an example)
 
 View the application in your browser. Visit: `http://vagrant.tmlpstats.com/`
 
