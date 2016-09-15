@@ -71,7 +71,7 @@ For OSX/Linux:
 $ echo '192.168.56.102  vagrant.tmlpstats.com' | sudo tee -a /etc/hosts"
 ```
 For Hyper-V:  
-Edit C:\Windows\System32\drivers\etc\hosts to add a line, where "xxx" is the IP of the guest machine, also displayed when running "vagrant up":
+Edit `C:\Windows\System32\drivers\etc\hosts` to add a line, where "xxx" is the IP of the guest machine, also displayed when running "vagrant up":
 ```
 192.168.xxx.xxx	vagrant.tmlpstats.com
 ```
