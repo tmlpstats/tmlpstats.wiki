@@ -7,8 +7,10 @@
 
 
 ## Installing:
-This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux.  See below for Hyper-V in Windows 8.1.
+This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux, and Hyper-V in Windows 8.1.
 Please read all of these instructions first.
+
+## For OSX/Linux
 
 ### Clone Repo
 ```
@@ -29,8 +31,34 @@ Now that vagrant is installed, from the command line, change directory into the 
 $ cd ~/dev/tmlpstats
 $ vagrant up
 ```
-Wait for the scripts to complete. This will take a while the first time since Vagrant has to download the base image. The scripts
-will download and install all of the packages needed to run the TMLP Stats project locally.
+
+## For Hyper-V in Windows 8.1
+
+### Clone Repo
+```
+$ cd ...\dev
+$ git clone https://github.com/tmlpstats/tmlpstats
+```
+
+### Enable Hyper-V
+
+Vagrant uses Hyper-V to run its virtual machines. Make sure Hyper-V is enabled in Windows 8.1, and Hyper-V Manager is installed. This can be done through Windows Control Panel -> Programs and Features -> Turn Windows features on or off -> Hyper-V. Note: when Hyper-V is enabled, all other virtual boxes, such as VirtualBox, will be unable to run.
+
+Create a network Virtual Switch on Hyper-V. Open Hyper-V Manager, go to Action -> Virtual Switch Manager. Create a virtual network switch using "External" type, on the internet connection of the host machine.
+
+### Download and install Vagrant
+
+After installing VirtualBox, download and install vagrant:
+`https://www.vagrantup.com/`
+
+### Start Your dev VM
+Now that vagrant is installed, from the command line, change directory into the git repo you cloned earlier and run vagrant up.
+```
+$ cd ~/dev/tmlpstats
+$ vagrant up
+```
+
+Wait for the scripts to complete. This will take a while the first time since Vagrant has to download the base image. The scripts will download and install all of the packages needed to run the TMLP Stats project locally.
 
 If you need to see paths or default passwords, check inside the `ansible/playbook.yml`.
 
