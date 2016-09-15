@@ -31,7 +31,7 @@ $ cd ~/dev/tmlpstats
 $ vagrant up
 ```
 
-## For Hyper-V in Windows 8.1 or later
+## For Hyper-V in Windows
 
 ### Clone Repo
 ```
