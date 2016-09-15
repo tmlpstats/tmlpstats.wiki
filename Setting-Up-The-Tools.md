@@ -7,9 +7,7 @@
 
 
 ## Installing:
-This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux. You can find
-instructions for setting up and installing on windows on google.
-
+This repo includes a Vagrant configuration to make development easier. These instructions are written for OSX/Linux.  See below for Hyper-V in Windows 8.1.
 Please read all of these instructions first.
 
 ### Clone Repo
