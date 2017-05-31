@@ -1,6 +1,6 @@
 I’m starting to discover things about react+redux which makes me understand more about the weirdly awesome aspects of it.
 
-== Reducers modify by copying
+## Reducers modify by copying
 What I mean here is that in order to change property ‘name’ on a Person object what you really do is make a new object containing the other properties pointing to the same place, plus the new ‘name’ property.   This is usually done with a trick involving [Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) which is the most terse way of doing this as a one-liner. This has three important reasons why it matters:
 
 - By pointing to the root of every state, the redux engine can keep track of every previous state (install redux devtools for chrome, you can see the state transitions and go forward/backward in time)
@@ -9,20 +9,20 @@ What I mean here is that in order to change property ‘name’ on a Person obje
 
 These may be non-obvious why it matters at first but there is a method to the madness, and after reading the rest of this you’ll get a better idea of why.
 
-== Rendering only happens when props change
+## Rendering only happens when props change
 The connect() function creates a virtual component that wraps your component, and that component implements [`shouldComponentUpdate`](https://facebook.github.io/react/docs/advanced-performance.html#avoiding-reconciling-the-dom) on the outer component. Important thing to note here is that this shouldComponentUpdate only will return true if the props change.  (note it does a shallow comparison using === so it’s a cheap comparison… basically leveraging property #3 above)
 
 This is super super handy, this means that if your components are a function of state,  you can let redux ensure the minimal amount of rendering happens, which is fast.
 
-== use mapStateToProps wisely
+## use mapStateToProps wisely
 Because of the above rendering efficiency rule, it stands to mention that you want to put the minimal amount of state required to render your function into props. So you’ll see mapStateToProps return some piece deep into the tree often.
 
 In other words, if a given Component has mapStateToProps return  state.submission.applications and you submit an action that will modify data inside state.submission.courses, it will not cause the component to re-render, which means react can save a lot of rendering time. This is a lot easier than writing custom state transforms for react stateful components.
 
-== combineReducers is your friend, if you understand it
+## combineReducers is your friend, if you understand it
 A lot of times, you don’t need to write a custom reducer, and you can compose together a bunch of ‘standard’ reducers that are reusable like the form reducers. combineReducers simply is a reducer that maps multiple reducers onto keys in an object(dictionary), so it helps you make a nested tree of data, and following the combineReducers helps you understand the ‘shape’ of your data
 
-== Action creators are simply an abstraction (mostly)
+## Action creators are simply an abstraction (mostly)
 For example, this is valid to dispatch:
 ```
 dispatch({type: ‘NEW_APPLICATION’, payload: { ‘application’: { ‘id’: 123, … } } })
@@ -51,7 +51,7 @@ function newApplication(application) {
 
 The above simply uses the primitives from react-redux-form to avoid writing more reducers if we don’t have to, but it abstracts `react-redux-form` from the component somewhat.
 
-== Flux Standard Actions
+## Flux Standard Actions
 A flux standard action is a redux action where the primary keys are type (a string identifying the action type) and payload which is everything else. The primary reason to make your actions flux standard actions is so that the ‘shape’ is predictable (a lot of reducers check action.type and also the redux web add-on will show action.type in your action tree
 
 A selector is a function which transforms state into a value of importance
@@ -78,11 +78,11 @@ export const sortedPeople = createSelector(
 ```
 Usage of the above:  people = sortedPeople(state) (or likely used in mapStateToProps)
 
-== Why put loading state into redux?
+## Why put loading state into redux?
 The standard solution is when you hit a component which needs a data, go load its data. However, sometimes you need to know if something is an empty list because it’s truly empty or because you haven’t loaded it yet, and in an SPA(single-page-app), we don’t necessarily know how many times someone is going to navigate back to the same component,  Furthermore, multiple pages might rely on the same data that is ‘owned’ by a different page, but is the same data across them (like say, the list of all accountabilities, or even the accountability page using team member data. For this reason, the ability to track state about what we have / haven’t loaded is important, to make sure we’re not loading stuff again, and that is the primary rationale behind LoadingMultiState.
 
 I’m still working on my theory for the ‘loader’ pattern to strike a balance between strong coupling and really verbose repetitive wiring of actions and reducers in inter-related pairs, but the general concept of tracking the loading state is still important.
 
-== More topics I intend to write about
+## More topics I intend to write about
 
 - why choosing good keys are important on rendering lists of things
