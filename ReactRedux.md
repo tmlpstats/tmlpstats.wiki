@@ -3,14 +3,14 @@ I’m starting to discover things about react+redux which makes me understand mo
 ## Reducers modify by copying
 What I mean here is that in order to change property ‘name’ on a Person object what you really do is make a new object containing the other properties pointing to the same place, plus the new ‘name’ property.   This is usually done with a trick involving [Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) which is the most terse way of doing this as a one-liner. This has three important reasons why it matters:
 
-- By pointing to the root of every state, the redux engine can keep track of every previous state (install redux devtools for chrome, you can see the state transitions and go forward/backward in time)
-- state copies are ‘lightweight’ in that most things point to the old object, and only the few things which changed are actually copied. That means most versions of the state tree point the majority of objects into shared objects from other versions of the state tree.
-- You can ensure any given ‘level’ of the tree changed by doing an === or a simple pointer compare, you don’t need a deep-equals (recursive equality)
+1. By pointing to the root of every state, the redux engine can keep track of every previous state (install redux devtools for chrome, you can see the state transitions and go forward/backward in time)
+2. state copies are ‘lightweight’ in that most things point to the old object, and only the few things which changed are actually copied. That means most versions of the state tree point the majority of objects into shared objects from other versions of the state tree.
+3. You can ensure any given ‘level’ of the tree changed by doing an `===` or a simple pointer compare, you don’t need a deep-equals (recursive equality).
 
 These may be non-obvious why it matters at first but there is a method to the madness, and after reading the rest of this you’ll get a better idea of why.
 
 ## Rendering only happens when props change
-The connect() function creates a virtual component that wraps your component, and that component implements [`shouldComponentUpdate`](https://facebook.github.io/react/docs/advanced-performance.html#avoiding-reconciling-the-dom) on the outer component. Important thing to note here is that this shouldComponentUpdate only will return true if the props change.  (note it does a shallow comparison using === so it’s a cheap comparison… basically leveraging property #3 above)
+The `connect()` function creates a virtual component that wraps your component, and that component implements [`shouldComponentUpdate`](https://facebook.github.io/react/docs/advanced-performance.html#avoiding-reconciling-the-dom) on the outer component. Important thing to note here is that this `shouldComponentUpdate` only will return true if the props change.  (note it does a shallow comparison using `===` so it’s a cheap comparison… basically leveraging property #3 above)
 
 This is super super handy, this means that if your components are a function of state,  you can let redux ensure the minimal amount of rendering happens, which is fast.
 
@@ -54,7 +54,7 @@ The above simply uses the primitives from react-redux-form to avoid writing more
 ## Flux Standard Actions
 A flux standard action is a redux action where the primary keys are type (a string identifying the action type) and payload which is everything else. The primary reason to make your actions flux standard actions is so that the ‘shape’ is predictable (a lot of reducers check action.type and also the redux web add-on will show action.type in your action tree
 
-A selector is a function which transforms state into a value of importance
+## A selector is a function which transforms state into a value of importance
 Sometimes, the most convenient way to represent state in the state tree is not convenient for working with it in a component. Especially for certain components, like maybe one which needs to show a drop-down list or another situation with ordered data, which also is likely to get a performance boost out of not re-rendering many times.
 
 To deal with that, you can write selectors. Technically, mapStateToProps is a selector, but more commonly things we call selectors do more than simply accessing a property off somewhere, they also do some transform.
@@ -63,7 +63,7 @@ There is a library [reselect](https://github.com/reactjs/reselect) which is used
 
 To create a selector, you take any number of input selectors, 1 or more simple functions which tell you based on state input which value is to be used for the selector. These values are checked by reference equality, and if any of them change, then the last function, the ‘expensive function’, is run with the inputs of the input selectors. If the values in question are unchanged, then the selector returns the last computed value without returning the function.
 
-Here’s  a contrived example which returns a sorted list of team members and applications combined, and if either of these collections change, then it rebuilds the sorted list (in a contrived world where team members and applications were lists of names, not objects… needs an additional step to rip the names out if you need more features)
+Here’s  a contrived example which returns a sorted list of team members and applications combined, and if either of these collections change, then it rebuilds the sorted list.
 ```js
 export const sortedPeople = createSelector(
     (state) => state.something.team_members,
@@ -71,12 +71,12 @@ export const sortedPeople = createSelector(
     (team_members, applications) => {
         // this function is only run if team_members or applications.data changes.
         let allPeople = [].concat(team_members).concat(applications)
-        allPeople.sort()
+        allPeople = _.sortBy(allPeople, ['firstName', 'lastName']) // make use of lodash to do the sort.
         return allPeople
     }
 )
 ```
-Usage of the above:  people = sortedPeople(state) (or likely used in mapStateToProps)
+Usage of the above:  `people = sortedPeople(state)` (or likely used in mapStateToProps)
 
 ## Why put loading state into redux?
 The standard solution is when you hit a component which needs a data, go load its data. However, sometimes you need to know if something is an empty list because it’s truly empty or because you haven’t loaded it yet, and in an SPA(single-page-app), we don’t necessarily know how many times someone is going to navigate back to the same component,  Furthermore, multiple pages might rely on the same data that is ‘owned’ by a different page, but is the same data across them (like say, the list of all accountabilities, or even the accountability page using team member data. For this reason, the ability to track state about what we have / haven’t loaded is important, to make sure we’re not loading stuff again, and that is the primary rationale behind LoadingMultiState.
