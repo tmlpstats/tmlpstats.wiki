@@ -1,7 +1,7 @@
 I’m starting to discover things about react+redux which makes me understand more about the weirdly awesome aspects of it.
 
 ## Reducers modify by copying
-What I mean here is that in order to change property ‘name’ on a Person object what you really do is make a new object containing the other properties pointing to the same place, plus the new ‘name’ property.   This is usually done with a trick involving [Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) which is the most terse way of doing this as a one-liner. This has three important reasons why it matters:
+What I mean here is that in order to change property `name` on a Person object what you really do is make a new object containing the other properties pointing to the same place, plus the new `name` property.   This is usually done with a trick involving [Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) which is the most terse way of doing this as a one-liner. This has three important reasons why it matters:
 
 1. By pointing to the root of every state, the redux engine can keep track of every previous state (install redux devtools for chrome, you can see the state transitions and go forward/backward in time)
 2. state copies are ‘lightweight’ in that most things point to the old object, and only the few things which changed are actually copied. That means most versions of the state tree point the majority of objects into shared objects from other versions of the state tree.
@@ -12,7 +12,7 @@ These may be non-obvious why it matters at first but there is a method to the ma
 ## Rendering only happens when props change
 The `connect()` function creates a virtual component that wraps your component, and that component implements [`shouldComponentUpdate`](https://facebook.github.io/react/docs/advanced-performance.html#avoiding-reconciling-the-dom) on the outer component. Important thing to note here is that this `shouldComponentUpdate` only will return true if the props change.  (note it does a shallow comparison using `===` so it’s a cheap comparison… basically leveraging property #3 above)
 
-This is super super handy, this means that if your components are a function of state,  you can let redux ensure the minimal amount of rendering happens, which is fast.
+This is super super handy, this means that if your components are a function of state,  you can let react-redux ensure the minimal amount of rendering happens, which is fast.
 
 ## use mapStateToProps wisely
 Because of the above rendering efficiency rule, it stands to mention that you want to put the minimal amount of state required to render your function into props. So you’ll see mapStateToProps return some piece deep into the tree often.
@@ -24,17 +24,17 @@ A lot of times, you don’t need to write a custom reducer, and you can compose 
 
 ## Action creators are simply an abstraction (mostly)
 For example, this is valid to dispatch:
-```
+```js
 dispatch({type: ‘NEW_APPLICATION’, payload: { ‘application’: { ‘id’: 123, … } } })
 ```
 
 However, you usually see this:
-```
+```js
 dispatch(newApplication(application))
 ```
 
 where newApplication is
-```
+```js
 function newApplication(application) {
     return {type: ‘NEW_APPLICATION’, payload: { application: application } }
 }
@@ -43,9 +43,9 @@ function newApplication(application) {
 This is simply an abstraction to take the actual redux action structure out of your component code and make the action creators more reusable and testable.
 
 because of this, action creators are often abstractions on yet other action creators when there exists a sensible thing. For example:
-```
+```js
 function newApplication(application) {
-    return formActions.change(`submission.application.applications[${application.id}]`, application)
+    return formActions.change(`<something>.applications[${application.id}]`, application)
 }
 ```
 
