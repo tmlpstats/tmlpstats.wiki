@@ -67,6 +67,8 @@ We will update this in June 2017 to talk more about this part of the architectur
 
 ## Example 1 - Global Report
 
+Sorry, this is completely out of date in 2017. We will move this into the codebase soon to make it follow the commits better.
+
 **Phase 1: initial request**
 
 1. You make a request to `http://tmlpstats.com/globalreports/10` to get a global report. The route in [`app/Http/routes.php`][routes-global-report] says the controller to handle this is called `GlobalReportController`.
@@ -98,6 +100,7 @@ We will update this in June 2017 to talk more about this part of the architectur
 https://github.com/pdarg/tmlpstats/blob/master/src/app/Http/Controllers/ReportDispatchAbstractController.php#L80
 [RegionByRating]: https://github.com/pdarg/tmlpstats/blob/master/src/app/Reports/Arrangements/RegionByRating.php#L180
 [view_ratingsummary]: https://github.com/pdarg/tmlpstats/blob/master/src/resources/views/globalreports/details/ratingsummary.blade.php
+
 ## Example 2 - Local Report
 
 TODO
