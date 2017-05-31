@@ -25,6 +25,7 @@ These are the ones you will most be working with to work on the application
 |`src/app/Reports`|[Reports Support](#reports)|
 |`src/resources/views`|[Views](#Views)|
 |`src/tests/unit`|[Tests](#Tests)|
+|`src/resources/assets/js`|[JS/React Frontend](#frontend)|
 
 **Less important folders**
 
@@ -53,6 +54,16 @@ Views are written as [Blade Templates](http://laravel.com/docs/4.2/templates#bla
 #### Reports
 
 The reports folder has the reporting framework code. more on this soon.
+
+#### Frontend
+
+Our application is moving more and more towards a javascript based frontend using React. Some reasons for this include:
+ * Provide better interactivity as a 'single page app' (think Facebook, gmail) with a lot of client-side power.
+ * Design reusable 'components' that provide functionality of use to us
+ * Better options for doing ARIA (accessible rich applications) due to componentization
+
+We will update this in June 2017 to talk more about this part of the architecture
+
 
 ## Example 1 - Global Report
 
