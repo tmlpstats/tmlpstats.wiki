@@ -1,5 +1,6 @@
 Welcome to the tmlpstats wiki!
 
 ## Wiki Pages
-* [[Reports|Reports]] lists information (mostly auto-generated) about reports
-* [[Code Walkthrough|Walkthrough]] of the codebase
+* [[Code Walkthrough|Walkthrough]] of the backend codebase
+* [[Libraries]] Provides info about our Node.JS libraries
+* [[React-Redux Discoveries|ReactRedux]] is a bit of a narrative style doc about using react and redux
